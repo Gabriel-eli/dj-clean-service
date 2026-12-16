@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 160 12% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 12% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 12% 14%;
+    --primary: 165 38% 24%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 40 22% 93%;
+    --secondary-foreground: 160 12% 16%;
+    --muted: 40 20% 95%;
+    --muted-foreground: 160 6% 45%;
+    --accent: 33 62% 91%;
+    --accent-foreground: 160 12% 18%;
+    --destructive: 0 62% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 15% 88%;
+    --input: 40 15% 86%;
+    --ring: 165 38% 24%;
+    --radius: 0.75rem;
+    --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-brand: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --brand: 277 70% 35%;
+    --brand-deep: 277 72% 19%;
+    --brand-soft: 277 60% 97%;
+    --brand-tint: 277 70% 92%;
+    --brand-foreground: 0 0% 100%;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Site — before/after slider + marquee */
+.ba-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.ba-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.ba-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 100%;
+  width: 44px;
+  background: transparent;
+  border: 0;
+}
+.ba-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+.ba-range::-moz-range-thumb {
+  height: 100vh;
+  width: 44px;
+  background: transparent;
+  border: 0;
+}
+
+/* 3D tilt that follows the pointer */
+.tilt-follow {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+.tilt-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    hsl(var(--brand) / 0.14),
+    transparent 68%
+  );
+  transition: opacity 0.35s ease;
+}
+.tilt-follow:hover .tilt-glow,
+.tilt-follow:focus-within .tilt-glow {
+  opacity: 1;
+}
+
+/* Link com sublinhado que cresce a partir do lado esquerdo */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Brilho que atravessa o botão ao passar o mouse */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.45) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shine:hover::after,
+.shine:focus-visible::after {
+  transform: translateX(130%);
+}
+.shine-ink::after {
+  background: linear-gradient(115deg, transparent 32%, hsl(var(--brand) / 0.22) 50%, transparent 68%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shine::after,
+  .nav-link::after,
+  .tilt-follow {
+    transition: none;
+  }
+}
+
+@keyframes site-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.site-marquee {
+  display: flex;
+  width: max-content;
+  animation: site-marquee 34s linear infinite;
+}
+.site-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-marquee { animation: none; }
+}
